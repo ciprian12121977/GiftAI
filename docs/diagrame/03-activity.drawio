@@ -1,0 +1,159 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="03-activity" id="0">
+    <mxGraphModel dx="1133" dy="1014" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s" parent="1" style="html=1;whiteSpace=wrap;ellipse;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="390" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="in" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Introducere criterii" vertex="1">
+          <mxGeometry height="45" width="240" x="280" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v" parent="1" style="html=1;whiteSpace=wrap;rhombus;fillColor=#fff2cc;" value="Criterii valide?" vertex="1">
+          <mxGeometry height="75" width="180" x="310" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="f" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="get_relevant_gifts()" vertex="1">
+          <mxGeometry height="45" width="240" x="280" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="n" parent="1" style="html=1;whiteSpace=wrap;rhombus;fillColor=#fff2cc;" value="Minimum 3 cadouri?" vertex="1">
+          <mxGeometry height="75" width="180" x="310" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Construire prompt / chat()" vertex="1">
+          <mxGeometry height="45" width="240" x="280" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="c" parent="1" style="html=1;whiteSpace=wrap;rhombus;fillColor=#fff2cc;" value="Apel Ollama reușit?" vertex="1">
+          <mxGeometry height="75" width="180" x="310" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="r" parent="1" style="html=1;whiteSpace=wrap;rhombus;fillColor=#fff2cc;" value="Selecție validă?" vertex="1">
+          <mxGeometry height="75" width="180" x="310" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="retry" parent="1" style="html=1;whiteSpace=wrap;rhombus;fillColor=#fff2cc;" value="Prima încercare?" vertex="1">
+          <mxGeometry height="75" width="180" x="610" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="fix" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Prompt corectiv" vertex="1">
+          <mxGeometry height="45" width="180" x="610" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="out" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Afișare recomandări" vertex="1">
+          <mxGeometry height="45" width="240" x="280" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="err" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Afișare eroare 502" vertex="1">
+          <mxGeometry height="45" width="180" x="610" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="ellipse;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="385" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="s" style="html=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="in" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="in" style="html=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="v" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="v" style="html=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="f" value="[da]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="f" style="html=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="n" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="p" style="html=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="c" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="c" style="html=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="r" value="[da]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="r" style="html=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="out" value="[da]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="r" style="html=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="retry" value="[nu]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="retry" style="html=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="fix" value="[da]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inner" parent="1" style="ellipse;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="391" y="966" as="geometry" />
+        </mxCell>
+        <mxCell id="mergeRetry" parent="1" style="rhombus;fillColor=#ffffff;strokeColor=#333333;html=1;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="385" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="mergeEnd" parent="1" style="rhombus;fillColor=#ffffff;strokeColor=#333333;html=1;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="385" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="n" style="endArrow=open;html=1;" target="mergeRetry" value="[da]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mr" edge="1" parent="1" source="mergeRetry" style="endArrow=open;html=1;" target="p" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="fix" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;html=1;;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" target="mergeRetry" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="err422" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Eroare 422" vertex="1">
+          <mxGeometry height="45" width="180" x="20" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="branch422" edge="1" parent="1" source="v" style="endArrow=open;html=1;" target="err422" value="[nu]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="final422" parent="1" style="ellipse;fillColor=#ffffff;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="95" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="dot422" parent="1" style="ellipse;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="101" y="191" as="geometry" />
+        </mxCell>
+        <mxCell id="stop422" edge="1" parent="1" source="err422" style="endArrow=open;html=1;" target="final422" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="err400" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Eroare 400" vertex="1">
+          <mxGeometry height="45" width="180" x="20" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="branch400" edge="1" parent="1" source="n" style="endArrow=open;html=1;" target="err400" value="[nu]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="final400" parent="1" style="ellipse;fillColor=#ffffff;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="95" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="dot400" parent="1" style="ellipse;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="101" y="361" as="geometry" />
+        </mxCell>
+        <mxCell id="stop400" edge="1" parent="1" source="err400" style="endArrow=open;html=1;" target="final400" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="err503" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Eroare 503" vertex="1">
+          <mxGeometry height="45" width="180" x="20" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="branch503" edge="1" parent="1" source="c" style="endArrow=open;html=1;" target="err503" value="[nu]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="final503" parent="1" style="ellipse;fillColor=#ffffff;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="95" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="dot503" parent="1" style="ellipse;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="101" y="561" as="geometry" />
+        </mxCell>
+        <mxCell id="stop503" edge="1" parent="1" source="err503" style="endArrow=open;html=1;" target="final503" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="retry" style="endArrow=open;html=1;" target="err" value="[nu]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="out" style="endArrow=open;html=1;" target="mergeEnd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="err" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;html=1;exitX=0.5;exitY=1;exitPerimeter=1;entryX=1;entryY=0.5;entryPerimeter=1;" target="mergeEnd" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="905" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="finish" edge="1" parent="1" source="mergeEnd" style="endArrow=open;html=1;" target="end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
