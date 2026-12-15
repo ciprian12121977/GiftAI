@@ -212,3 +212,398 @@ button:disabled {
 .subtasks {
   padding-left: 36px;
 }
+
+
+/* ---------- Design GiftAI ---------- */
+
+:root {
+  background: #faf5f7;
+  color: #382733;
+}
+
+.header {
+  background: #793b59;
+  padding: 18px 24px;
+}
+
+.logo {
+  font-size: 1.3rem;
+}
+
+.gift-heading {
+  text-align: center;
+  padding: 24px 0;
+}
+
+.gift-heading h1 {
+  font-size: 2.2rem;
+  color: #793b59;
+}
+
+.gift-eyebrow {
+  color: #a45b7c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.card {
+  border-radius: 16px;
+  border: 1px solid #ecdce4;
+  box-shadow: 0 4px 20px #793b590a;
+  padding: 28px;
+}
+
+.gift-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gift-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.gift-form input,
+.gift-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #decbd5;
+  border-radius: 10px;
+  font-weight: 400;
+}
+
+.gift-form input:focus,
+.gift-form textarea:focus {
+  outline: 2px solid #c78da8;
+  border-color: #793b59;
+}
+
+.gift-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.gift-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button {
+  background: #793b59;
+  padding: 12px 20px;
+  border-radius: 10px;
+}
+
+button:not(:disabled):hover {
+  filter: brightness(0.94);
+}
+
+.gift-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.gift-card {
+  background: white;
+  border: 1px solid #ecdce4;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 15px #793b5910;
+  display: flex;
+  flex-direction: column;
+}
+
+.gift-number {
+  font-size: 0.8rem;
+  color: #a45b7c;
+  font-weight: 700;
+}
+
+.gift-card h3 {
+  color: #793b59;
+}
+
+.gift-card p {
+  line-height: 1.6;
+  flex: 1;
+}
+
+.gift-price {
+  color: #793b59;
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding-top: 12px;
+}
+
+@media (max-width: 650px) {
+  .gift-results,
+  .gift-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .gift-heading h1 {
+    font-size: 1.7rem;
+  }
+}
+
+
+/* Sistemul de favorite GiftAI */
+
+.favorite-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border: 1px solid #d7b8c7;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #793b59;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.favorite-button:hover:not(:disabled) {
+  background: #f8edf2;
+  border-color: #793b59;
+}
+
+.favorite-button.favorite-active {
+  background: #f2dce6;
+  color: #793b59;
+  border-color: #a45b7c;
+}
+
+.favorite-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.gift-empty {
+  padding: 45px 25px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #eadce3;
+  border-radius: 18px;
+  margin-top: 24px;
+}
+
+.gift-empty h2 {
+  color: #793b59;
+  margin-bottom: 12px;
+}
+
+.gift-empty p {
+  color: #6b5b65;
+  margin-bottom: 24px;
+}
+
+.gift-empty a {
+  display: inline-block;
+  background: #793b59;
+  color: #ffffff;
+  padding: 12px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.gift-empty a:hover {
+  background: #633047;
+}
+
+
+/* Identitatea vizuala GiftAI */
+
+.gift-header {
+  background: #793b59;
+  color: #ffffff;
+}
+
+.gift-header .logo {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.gift-header nav a {
+  color: #f5e4ec;
+  text-decoration: none;
+  padding: 9px 14px;
+  border-radius: 8px;
+}
+
+.gift-header nav a.active,
+.gift-header nav a:hover {
+  background: rgba(255, 255, 255, 0.17);
+  color: #ffffff;
+}
+
+.gift-hero {
+  background: linear-gradient(135deg, #f8e9f0, #fff8f1);
+  border: 1px solid #eadce3;
+  border-radius: 24px;
+  padding: 55px 30px;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.gift-hero-icon {
+  font-size: 64px;
+  margin-bottom: 18px;
+}
+
+.gift-hero h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  color: #793b59;
+  line-height: 1.2;
+  max-width: 720px;
+  margin: 18px auto;
+}
+
+.gift-hero p {
+  max-width: 650px;
+  margin: 0 auto 28px;
+  color: #6b5b65;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gift-primary-link,
+.gift-secondary-link {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.gift-primary-link {
+  background: #793b59;
+  color: #ffffff;
+}
+
+.gift-primary-link:hover {
+  background: #633047;
+  color: #ffffff;
+}
+
+.gift-secondary-link {
+  background: #ffffff;
+  color: #793b59;
+  border: 1px solid #d7b8c7;
+}
+
+.gift-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.gift-statistics > div {
+  background: #ffffff;
+  border: 1px solid #eadce3;
+  border-radius: 14px;
+  padding: 22px 12px;
+  text-align: center;
+}
+
+.gift-statistics strong {
+  display: block;
+  font-size: 28px;
+  color: #793b59;
+  margin-bottom: 8px;
+}
+
+.gift-statistics span {
+  font-size: 13px;
+  color: #6b5b65;
+}
+
+.gift-how {
+  margin-bottom: 35px;
+}
+
+.gift-how h2 {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.feature-icon {
+  font-size: 34px;
+}
+
+.gift-system {
+  margin-top: 30px;
+}
+
+.system-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.system-item {
+  min-width: 0;
+}
+
+.gift-footer {
+  text-align: center;
+  border-top: 1px solid #eadce3;
+  padding: 28px 15px;
+  margin-top: 45px;
+  color: #6b5b65;
+}
+
+.gift-footer strong {
+  font-size: 21px;
+  color: #793b59;
+}
+
+.gift-footer p {
+  margin: 8px 0;
+}
+
+.gift-footer small {
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .gift-statistics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .system-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gift-hero {
+    padding: 35px 20px;
+  }
+
+  .gift-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

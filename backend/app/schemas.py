@@ -80,3 +80,26 @@ class ChatResponse(BaseModel):
 class SubtasksResponse(BaseModel):
     task_id: int
     subtasks: list[str]
+
+# ---------- GiftAI ----------
+
+class GiftRequest(BaseModel):
+    recipient: str = Field(min_length=1, max_length=100)
+    age: int = Field(ge=0, le=120)
+    occasion: str = Field(min_length=1, max_length=100)
+    budget: float = Field(gt=0, le=100000)
+    interests: str = Field(min_length=1, max_length=500)
+
+
+class GiftRecommendation(BaseModel):
+    id: int
+    name: str = Field(min_length=1, max_length=200)
+    description: str = Field(min_length=1, max_length=1000)
+    price: float = Field(gt=0, le=100000)
+
+
+class GiftResponse(BaseModel):
+    model: str
+    recommendations: list[GiftRecommendation] = Field(
+        min_length=3, max_length=3
+    )

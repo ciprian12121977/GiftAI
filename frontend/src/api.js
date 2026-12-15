@@ -97,3 +97,27 @@ export const PRIORITIES = {
   2: 'Medie',
   3: 'Mare',
 }
+
+export function recommendGifts(data) {
+  return request('/api/ai/gifts', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  })
+}
+
+
+export function getFavorites() {
+  return request('/api/favorites')
+}
+
+export function addFavorite(giftId) {
+  return request(`/api/favorites/${giftId}`, {
+    method: 'POST'
+  })
+}
+
+export function deleteFavorite(giftId) {
+  return request(`/api/favorites/${giftId}`, {
+    method: 'DELETE'
+  })
+}

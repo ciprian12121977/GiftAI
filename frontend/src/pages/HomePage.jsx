@@ -1,84 +1,180 @@
+
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { api } from '../api.js'
 
-// Pagina de start: verifica daca backend-ul (cu baza de date) si Ollama raspund
 function HomePage() {
   const [health, setHealth] = useState(null)
-  const [healthError, setHealthError] = useState(null)
+  const [healthError, setHealthError] = useState('')
   const [ai, setAi] = useState(null)
-  const [aiError, setAiError] = useState(null)
+  const [aiError, setAiError] = useState('')
 
   useEffect(() => {
     api.getHealth()
-      .then((data) => setHealth(data))
-      .catch((err) => setHealthError(err.message))
+      .then(setHealth)
+      .catch(err => setHealthError(err.message))
 
     api.getAiStatus()
-      .then((data) => setAi(data))
-      .catch((err) => setAiError(err.message))
+      .then(setAi)
+      .catch(err => setAiError(err.message))
   }, [])
 
-  // Ollama ruleaza si modelul ales este descarcat
-  const modelReady = ai?.ollama === 'disponibil' &&
-    (ai.models.includes(ai.model) || ai.models.includes(`${ai.model}:latest`))
+  const modelReady =
+    ai?.ollama === 'disponibil' &&
+    (
+      ai.models.includes(ai.model) ||
+      ai.models.includes(`${ai.model}:latest`)
+    )
 
   return (
     <>
-      <h1>Aplicatie IS + IA</h1>
-      <p className="subtitle">Frontend React conectat la un backend FastAPI si la un model de limbaj local (Ollama)</p>
+      <section className="gift-hero">
+        <div className="gift-hero-icon">🎁</div>
 
-      <section className="card">
-        <h2>Backend si baza de date</h2>
-        <p>Cerere: <code>GET {api.url}/api/health</code></p>
+        <span className="gift-eyebrow">
+          CADOURI PERSONALIZATE CU INTELIGENȚĂ ARTIFICIALĂ
+        </span>
 
-        {!health && !healthError && <p className="muted">Se verifica...</p>}
+        <h1>Cadoul potrivit începe cu o idee bună.</h1>
 
-        {healthError && (
-          <div className="status status-error">
-            <strong>Backend-ul nu raspunde.</strong>
-            <p>{healthError}</p>
-            <p>Porniti proiectul: din folderul principal rulati <code>docker compose up -d</code>.</p>
-          </div>
-        )}
+        <p>
+          Descoperă cadouri inspirate pentru persoanele
+          importante din viața ta. GiftAI analizează
+          preferințele, ocazia și bugetul pentru a găsi
+          recomandări potrivite.
+        </p>
 
-        {health && (
-          <div className="status status-ok">
-            <p><strong>Mesaj:</strong> {health.message}</p>
-            <p><strong>Baza de date:</strong> {health.database}</p>
-          </div>
-        )}
+        <div className="hero-actions">
+          <Link className="gift-primary-link" to="/asistent">
+            ✨ Găsește un cadou
+          </Link>
+
+          <Link className="gift-secondary-link" to="/favorite">
+            ♡ Favoritele mele
+          </Link>
+        </div>
       </section>
 
-      <section className="card">
-        <h2>Ollama (model de limbaj local)</h2>
-        <p>Cerere: <code>GET {api.url}/api/ai/status</code></p>
+      <section className="gift-statistics">
+        <div>
+          <strong>60</strong>
+          <span>Idei de cadouri</span>
+        </div>
 
-        {!ai && !aiError && <p className="muted">Se verifica...</p>}
+        <div>
+          <strong>15</strong>
+          <span>Categorii de interese</span>
+        </div>
 
-        {aiError && <div className="status status-error">{aiError}</div>}
+        <div>
+          <strong>3</strong>
+          <span>Recomandări personalizate</span>
+        </div>
 
-        {ai && (
-          <div className={`status ${modelReady ? 'status-ok' : 'status-error'}`}>
-            <p><strong>Ollama:</strong> {ai.ollama}</p>
-            <p><strong>Model folosit:</strong> {ai.model}</p>
-            {ai.models.length > 0 && <p><strong>Modele descarcate:</strong> {ai.models.join(', ')}</p>}
-            <p>{ai.detalii}</p>
-          </div>
-        )}
+        <div>
+          <strong>Local</strong>
+          <span>Model de inteligență artificială</span>
+        </div>
       </section>
 
-      <section className="card">
-        <h2>Link-uri utile</h2>
-        <ul>
-          <li>
-            Documentatia API (Swagger):{' '}
-            <a href={`${api.url}/docs`} target="_blank" rel="noreferrer">{api.url}/docs</a>
-          </li>
-          <li>
-            Modele Ollama:{' '}
-            <a href="https://ollama.com/library" target="_blank" rel="noreferrer">ollama.com/library</a>
-          </li>
-        </ul>
+      <section className="gift-how">
+        <h2>Cum funcționează?</h2>
+
+        <div className="gift-results">
+          <article className="gift-card">
+            <span className="feature-icon">📝</span>
+            <h3>1. Completează preferințele</h3>
+            <p>
+              Introdu vârsta, ocazia, bugetul
+              și interesele destinatarului.
+            </p>
+          </article>
+
+          <article className="gift-card">
+            <span className="feature-icon">✨</span>
+            <h3>2. Descoperă recomandările</h3>
+            <p>
+              Inteligența artificială selectează
+              trei cadouri din catalogul disponibil.
+            </p>
+          </article>
+
+          <article className="gift-card">
+            <span className="feature-icon">❤️</span>
+            <h3>3. Salvează ideile preferate</h3>
+            <p>
+              Adaugă cadourile la favorite
+              și consultă-le oricând.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section className="card gift-system">
+        <h2>Starea sistemului</h2>
+
+        <div className="system-grid">
+          <div className="system-item">
+            <strong>Backend și baza de date</strong>
+
+            {!health && !healthError && (
+              <p>Se verifică...</p>
+            )}
+
+            {health && (
+              <div className="status status-ok">
+                <p>Backend conectat</p>
+                <p>Baza de date: {health.database}</p>
+              </div>
+            )}
+
+            {healthError && (
+              <div className="status status-error">
+                {healthError}
+              </div>
+            )}
+          </div>
+
+          <div className="system-item">
+            <strong>Inteligență artificială locală</strong>
+
+            {!ai && !aiError && (
+              <p>Se verifică...</p>
+            )}
+
+            {ai && (
+              <div className={
+                `status ${modelReady
+                  ? 'status-ok'
+                  : 'status-error'}`
+              }>
+                <p>
+                  {modelReady
+                    ? 'Model disponibil'
+                    : 'Model indisponibil'}
+                </p>
+                <p>Model: {ai.model}</p>
+              </div>
+            )}
+
+            {aiError && (
+              <div className="status status-error">
+                {aiError}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <p className="muted">
+          Documentație tehnică:{' '}
+          <a
+            href={`${api.url}/docs`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Swagger API
+          </a>
+        </p>
       </section>
     </>
   )

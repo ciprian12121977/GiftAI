@@ -1,143 +1,280 @@
+
 import { useEffect, useState } from 'react'
-import { api } from '../api.js'
+import {
+  recommendGifts,
+  getFavorites,
+  addFavorite,
+  deleteFavorite,
+} from '../api.js'
 
-// Exemple de intrebari, puse pe butoane
-const EXAMPLES = [
-  'Ce este o diagrama de clase UML?',
-  'Explica pe scurt diferenta dintre cerinte functionale si nefunctionale.',
-  'Da-mi 3 idei de aplicatii care folosesc un model de limbaj local.',
-]
+const INITIAL_FORM = {
+  recipient: '',
+  age: '',
+  occasion: '',
+  budget: '',
+  interests: '',
+}
 
-// Instructiunea de sistem: spune modelului cum sa se comporte
-const SYSTEM_PROMPT = 'Esti un asistent pentru studentii la informatica. Raspunde clar si pe scurt, in limba romana.'
-
-// Pagina Asistent IA: intrebari libere catre model + propunere de subsarcini
 function AssistantPage() {
-  const [message, setMessage] = useState('')
-  const [answer, setAnswer] = useState(null)
-  const [thinking, setThinking] = useState(false)
-  const [error, setError] = useState(null)
+  const [form, setForm] = useState(INITIAL_FORM)
+  const [recommendations, setRecommendations] = useState([])
+  const [model, setModel] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [favoriteIds, setFavoriteIds] = useState([])
+  const [saving, setSaving] = useState(null)
+  const [favoriteError, setFavoriteError] = useState('')
 
-  const [tasks, setTasks] = useState([])
-  const [taskId, setTaskId] = useState('')
-  const [subtasks, setSubtasks] = useState([])
-  const [subtasksLoading, setSubtasksLoading] = useState(false)
-  const [subtasksError, setSubtasksError] = useState(null)
-
-  // Sarcinile pentru lista de selectie
   useEffect(() => {
-    api.getTasks()
-      .then((data) => setTasks(data))
-      .catch((err) => setSubtasksError(err.message))
+    getFavorites()
+      .then(data => setFavoriteIds(data.map(gift => gift.id)))
+      .catch(err => setFavoriteError(err.message))
   }, [])
 
-  // POST /api/ai/chat
-  async function ask(text) {
-    if (!text.trim()) {
-      return
-    }
-    setThinking(true)
-    setError(null)
-    setAnswer(null)
+  async function handleFavorite(giftId) {
+    setSaving(giftId)
+    setFavoriteError('')
+
     try {
-      const data = await api.chat(text, SYSTEM_PROMPT)
-      setAnswer(data)
+      if (favoriteIds.includes(giftId)) {
+        await deleteFavorite(giftId)
+
+        setFavoriteIds(previous =>
+          previous.filter(id => id !== giftId)
+        )
+      } else {
+        await addFavorite(giftId)
+
+        setFavoriteIds(previous => [...previous, giftId])
+      }
+    } catch (err) {
+      setFavoriteError(err.message)
+
+      try {
+        const data = await getFavorites()
+        setFavoriteIds(data.map(gift => gift.id))
+      } catch {
+        // Pastram mesajul de eroare.
+      }
+    } finally {
+      setSaving(null)
+    }
+  }
+
+  function handleChange(event) {
+    const { name, value } = event.target
+
+    setForm(previous => ({
+      ...previous,
+      [name]: value,
+    }))
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+    setLoading(true)
+    setError('')
+    setFavoriteError('')
+    setRecommendations([])
+
+    try {
+      const data = await recommendGifts({
+        ...form,
+        recipient: form.recipient.trim(),
+        occasion: form.occasion.trim(),
+        interests: form.interests.trim(),
+        age: Number(form.age),
+        budget: Number(form.budget),
+      })
+
+      setRecommendations(data.recommendations)
+      setModel(data.model)
     } catch (err) {
       setError(err.message)
     } finally {
-      setThinking(false)
+      setLoading(false)
     }
   }
 
-  function handleSubmit(event) {
-    event.preventDefault()
-    ask(message)
-  }
-
-  function handleExample(text) {
-    setMessage(text)
-    ask(text)
-  }
-
-  // POST /api/ai/tasks/{id}/subtasks
-  async function handleSubtasks() {
-    setSubtasksLoading(true)
-    setSubtasksError(null)
-    setSubtasks([])
-    try {
-      const data = await api.suggestSubtasks(taskId)
-      setSubtasks(data.subtasks)
-    } catch (err) {
-      setSubtasksError(err.message)
-    } finally {
-      setSubtasksLoading(false)
-    }
+  function handleReset() {
+    setForm(INITIAL_FORM)
+    setRecommendations([])
+    setError('')
+    setFavoriteError('')
+    setModel('')
   }
 
   return (
     <>
-      <h1>Asistent IA</h1>
-      <p className="subtitle">Intrebarile sunt trimise modelului de limbaj care ruleaza local, in Ollama.</p>
+      <div className="gift-heading">
+        <span className="gift-eyebrow">
+          ASISTENT INTELIGENT
+        </span>
+
+        <h1>🎁 Găsește cadoul potrivit</h1>
+
+        <p className="subtitle">
+          Descoperă idei de cadouri personalizate
+          în funcție de interese și buget.
+        </p>
+      </div>
 
       <section className="card">
-        <h2>Intreaba modelul</h2>
-        <form onSubmit={handleSubmit} className="chat-form">
-          <textarea
-            value={message}
-            onChange={(event) => setMessage(event.target.value)}
-            placeholder="Scrieti o intrebare..."
-            rows={3}
-            required
-          />
-          <button type="submit" disabled={thinking}>Trimite</button>
+        <h2>Despre destinatar</h2>
+
+        <form className="gift-form" onSubmit={handleSubmit}>
+          <label>
+            Pentru cine este cadoul?
+            <input
+              name="recipient"
+              value={form.recipient}
+              onChange={handleChange}
+              placeholder="Ex: Prietenă, mamă, coleg"
+              maxLength={100}
+              required
+            />
+          </label>
+
+          <div className="gift-form-row">
+            <label>
+              Vârsta
+              <input
+                type="number"
+                name="age"
+                value={form.age}
+                onChange={handleChange}
+                min="0"
+                max="120"
+                placeholder="25"
+                required
+              />
+            </label>
+
+            <label>
+              Buget maxim per cadou (lei)
+              <input
+                type="number"
+                name="budget"
+                value={form.budget}
+                onChange={handleChange}
+                min="0.01"
+                max="100000"
+                step="0.01"
+                placeholder="200"
+                required
+              />
+            </label>
+          </div>
+
+          <label>
+            Ocazia
+            <input
+              name="occasion"
+              value={form.occasion}
+              onChange={handleChange}
+              placeholder="Ex: Zi de naștere, Crăciun"
+              maxLength={100}
+              required
+            />
+          </label>
+
+          <label>
+            Pasiuni și interese
+            <textarea
+              name="interests"
+              value={form.interests}
+              onChange={handleChange}
+              placeholder="Ex: Lectură, cafea, călătorii"
+              rows={3}
+              maxLength={500}
+              required
+            />
+          </label>
+
+          <div className="gift-actions">
+            <button type="submit" disabled={loading}>
+              {loading
+                ? 'Se generează recomandările...'
+                : '✨ Generează recomandări'}
+            </button>
+
+            <button
+              type="button"
+              className="button-secondary"
+              onClick={handleReset}
+              disabled={loading}
+            >
+              Resetează
+            </button>
+          </div>
         </form>
 
-        <div className="examples">
-          {EXAMPLES.map((text) => (
-            <button key={text} className="button-secondary" onClick={() => handleExample(text)} disabled={thinking}>
-              {text}
-            </button>
-          ))}
-        </div>
+        {loading && (
+          <p className="muted" role="status">
+            Inteligența artificială analizează preferințele.
+            Te rugăm să aștepți.
+          </p>
+        )}
 
-        {thinking && <p className="muted">Modelul se gandeste...</p>}
-
-        {error && <div className="status status-error">{error}</div>}
-
-        {answer && (
-          <div className="answer">
-            <p className="muted">Raspuns ({answer.model}):</p>
-            <p>{answer.answer}</p>
+        {error && (
+          <div className="status status-error" role="alert">
+            {error}
           </div>
         )}
       </section>
 
-      <section className="card">
-        <h2>Propune subsarcini</h2>
-        <p className="muted">Modelul imparte sarcina aleasa in 3-5 pasi. Propunerile nu se salveaza.</p>
-
-        <div className="form">
-          <select value={taskId} onChange={(event) => setTaskId(event.target.value)}>
-            <option value="">Alege sarcina</option>
-            {tasks.map((task) => (
-              <option key={task.id} value={task.id}>{task.title}</option>
-            ))}
-          </select>
-          <button onClick={handleSubtasks} disabled={!taskId || subtasksLoading}>Propune subsarcini</button>
+      {favoriteError && (
+        <div className="status status-error" role="alert">
+          {favoriteError}
         </div>
+      )}
 
-        {subtasksLoading && <p className="muted">Modelul se gandeste...</p>}
+      {recommendations.length > 0 && (
+        <section>
+          <h2>Recomandările tale</h2>
 
-        {subtasksError && <div className="status status-error">{subtasksError}</div>}
+          <div className="gift-results">
+            {recommendations.map((gift, index) => (
+              <article className="gift-card" key={gift.id}>
+                <span className="gift-number">
+                  Ideea {index + 1}
+                </span>
 
-        {subtasks.length > 0 && (
-          <ol className="answer subtasks">
-            {subtasks.map((subtask, index) => (
-              <li key={index}>{subtask}</li>
+                <h3>{gift.name}</h3>
+
+                <p>{gift.description}</p>
+
+                <div className="gift-price">
+                  {Number(gift.price).toFixed(2)} lei
+                </div>
+
+                <button
+                  type="button"
+                  className={
+                    favoriteIds.includes(gift.id)
+                      ? 'favorite-button favorite-active'
+                      : 'favorite-button'
+                  }
+                  disabled={saving !== null}
+                  aria-pressed={favoriteIds.includes(gift.id)}
+                  onClick={() => handleFavorite(gift.id)}
+                >
+                  {saving === gift.id
+                    ? 'Se actualizează...'
+                    : favoriteIds.includes(gift.id)
+                      ? '♥ Salvat la favorite'
+                      : '♡ Adaugă la favorite'}
+                </button>
+              </article>
             ))}
-          </ol>
-        )}
-      </section>
+          </div>
+
+          <p className="muted">
+            Recomandări generate de {model}.
+            Prețurile sunt estimative.
+          </p>
+        </section>
+      )}
     </>
   )
 }

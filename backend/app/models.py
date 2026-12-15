@@ -37,3 +37,19 @@ class Task(Base):
     project_id: Mapped[int] = mapped_column(ForeignKey("project.id", ondelete="CASCADE"))
 
     project: Mapped[Project] = relationship(back_populates="tasks")
+
+
+
+class FavoriteGift(Base):
+    __tablename__ = "favorite_gift"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    gift_id: Mapped[int] = mapped_column(
+        Integer, unique=True
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now()
+    )

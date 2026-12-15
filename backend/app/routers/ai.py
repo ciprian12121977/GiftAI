@@ -102,3 +102,141 @@ def parse_subtasks(answer: str) -> list[str]:
         if isinstance(item, str) and item.strip():
             subtasks.append(item.strip())
     return subtasks[:5]
+
+
+
+# ---------- GiftAI ----------
+
+from pydantic import ValidationError
+from app.schemas import GiftRequest, GiftResponse
+from app.services.gift_catalog import get_relevant_gifts
+
+
+GIFT_PROMPT = """
+You are GiftAI, a gift recommendation assistant.
+
+Select exactly 3 different gifts from the provided catalog.
+
+Rules:
+- Consider the recipient's age, interests and occasion.
+- Select the most relevant gifts.
+- Cover different interests when possible.
+- Prefer a diverse selection of gifts.
+- Avoid selecting very similar products.
+- Choose age-appropriate gifts.
+- Use only IDs from the provided catalog.
+- Never invent products or IDs.
+- Return only a JSON object.
+
+Required format:
+{"ids": [1, 2, 3]}
+"""
+
+
+
+@router.post("/gifts", response_model=GiftResponse)
+def recommend_gifts(data: GiftRequest):
+
+    # Filtram catalogul in functie de buget si interese.
+    available_gifts = get_relevant_gifts(
+        data.budget,
+        data.interests,
+        data.age
+    )
+
+    if len(available_gifts) < 3:
+        raise HTTPException(
+            status_code=400,
+            detail="Bugetul este prea mic pentru 3 recomandari."
+        )
+
+
+    # Pregatim datele pentru modelul AI.
+    catalog = [
+        {
+            "id": gift["id"],
+            "name": gift["name"],
+            "category": gift["category"],
+            "price": gift["price"]
+        }
+        for gift in available_gifts
+    ]
+
+    user_data = {
+        "recipient": data.recipient,
+        "age": data.age,
+        "occasion": data.occasion,
+        "budget": data.budget,
+        "interests": data.interests,
+        "catalog": catalog
+    }
+
+    messages = [
+        {
+            "role": "system",
+            "content": GIFT_PROMPT
+        },
+        {
+            "role": "user",
+            "content": json.dumps(
+                user_data,
+                ensure_ascii=False
+            )
+        }
+    ]
+
+      # Apelam modelul local Ollama.
+    try:
+        answer = llm.chat(messages, json_format=True)
+        print("RASPUNS OLLAMA:", repr(answer), flush=True)
+    except llm.LLMError as error:
+        raise HTTPException(
+            status_code=503,
+            detail=str(error)
+        )
+
+    # Validam raspunsul generat de model.
+    try:
+        result = json.loads(answer)
+        ids = result["ids"]
+
+        if not isinstance(ids, list):
+            raise ValueError()
+
+        if len(ids) != 3:
+            raise ValueError()
+
+        if any(type(gift_id) is not int for gift_id in ids):
+            raise ValueError()
+
+        if len(set(ids)) != 3:
+            raise ValueError()
+
+        gifts_by_id = {
+            gift["id"]: gift
+            for gift in available_gifts
+        }
+
+        if any(gift_id not in gifts_by_id for gift_id in ids):
+            raise ValueError()
+
+        recommendations = [
+            {
+                "id": gift_id,
+                "name": gifts_by_id[gift_id]["name"],
+                "description": gifts_by_id[gift_id]["description"],
+                "price": gifts_by_id[gift_id]["price"]
+            }
+            for gift_id in ids
+        ]
+
+        return GiftResponse(
+            model=settings.ollama_model,
+            recommendations=recommendations
+        )
+
+    except (ValueError, KeyError, TypeError, ValidationError):
+        raise HTTPException(
+            status_code=502,
+            detail="Modelul a generat o selectie invalida. Incercati din nou."
+        )
